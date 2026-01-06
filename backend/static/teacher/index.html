@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Teacher Dashboard – SuperVision</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .status-card h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #555;
+        }
+
+        .status-text {
+            margin-top: 15px;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .green { color: #1e8e3e; }
+        .orange { color: #f29900; }
+        .red { color: #d93025; }
+
+        .meta {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        canvas {
+            max-height: 300px;
+        }
+
+        pre {
+            background: #111;
+            color: #0f0;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Teacher Dashboard</h1>
+
+<div class="dashboard">
+
+    <!-- LEFT: STATUS -->
+    <div class="card status-card">
+        <h2>Current Student Status</h2>
+        <div id="status" class="status-text">Waiting…</div>
+
+        <div class="meta" id="meta"></div>
+    </div>
+
+    <!-- RIGHT: TIMELINE -->
+    <div class="card">
+        <h2>Engagement Timeline (Last 10 min)</h2>
+        <canvas id="timelineChart"></canvas>
+    </div>
+
+</div>
+
+<br/>
+
+<div class="card">
+    <h2>Live Telemetry (Debug)</h2>
+    <pre id="details"></pre>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

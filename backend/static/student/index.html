@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Student Portal – SuperVision</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #f9fbfd);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 900px;
+            max-width: 95%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        /* ---------------- VIDEO ---------------- */
+        .video-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .video-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .video-header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .live-dot {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: #d93025;
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #d93025;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        video {
+            width: 100%;
+            border-radius: 14px;
+            background: #000;
+        }
+
+        /* ---------------- STATUS ---------------- */
+        .status-card h3 {
+            margin-top: 0;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .status-text {
+            margin-top: 16px;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .green { color: #1e8e3e; }
+        .orange { color: #f29900; }
+        .red { color: #d93025; }
+
+        .tip {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- VIDEO CARD -->
+    <div class="card video-card">
+        <div class="video-header">
+            <h2>🎓 Student Camera</h2>
+            <div class="live-dot">
+                <div class="dot"></div> LIVE
+            </div>
+        </div>
+
+        <video id="video" autoplay muted playsinline></video>
+    </div>
+
+    <!-- STATUS CARD -->
+    <div class="card status-card">
+        <h3>Session Status</h3>
+
+        <div id="status" class="status-text green">
+            Initializing…
+        </div>
+
+        <div class="tip" id="tip">
+            Please stay relaxed and focus on the screen.<br/>
+            Your instructor will assist if needed.
+        </div>
+
+        <div class="footer">
+            SuperVision monitors engagement to help teachers support you better.
+        </div>
+    </div>
+
+</div>
+
+<script src="student.js"></script>
+</body>
+</html>
